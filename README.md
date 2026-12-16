@@ -1,29 +1,46 @@
-# 软件开发工作流
+# Software Development Workflow
 
-一个中文 Codex Skill，用问答厘清软件需求，关联已批准的 Figma 设计、实现和验收。支持从零开发，也可以接管已有项目、局部重构或只做某一阶段。
+[简体中文](README.zh-CN.md)
 
-## 安装
+A Codex skill that helps you turn a software idea into requirements, review a Figma design, plan the work, and verify the implementation. You can also use it for a single task, such as reviewing a refactoring plan or resuming an existing project.
 
-复制仓库中的 [software-development-workflow](software-development-workflow/) 整个子目录到 `$CODEX_HOME/skills/`。未设置 CODEX_HOME 时使用 `~/.codex/skills/`。目标应为 `~/.codex/skills/software-development-workflow/SKILL.md`。已有同名目录时先核对差异。若列表尚未刷新，重启 Codex 后在项目中调用。
+The skill instructions and templates are written in Simplified Chinese. You can ask Codex to work in English.
 
-## 开始使用
+## Install
 
-在 Codex 中任选一条请求。
+1. Copy the entire [software-development-workflow](software-development-workflow/) directory into `$CODEX_HOME/skills/`. If `CODEX_HOME` is unset, use `~/.codex/skills/`. If the destination already exists, compare the two copies before replacing files.
+2. Check that `software-development-workflow/SKILL.md` sits directly under your skills directory.
+3. Open your project in Codex. If the skill does not appear, restart Codex.
 
-- `使用 $software-development-workflow，我想做一个离线笔记软件。先通过问答梳理需求，批准前只讨论。`
-- `使用 $software-development-workflow，先只读分析当前项目。重构搜索模块，保留外部接口和历史数据，先给我方案。`
-- `使用 $software-development-workflow，根据已批准的需求规划 Figma 设计。先确认目标文件，设计稿批准前不要编码。`
-- `使用 $software-development-workflow，核对当前进度、有效批准与 Git 状态，从上次中断处继续。`
+## Try it
 
-完整流程依次确认产品需求、涉及界面时的设计版本、实施计划。已有批准可复用，变更仅重审受影响部分。Figma 实际读写需要相应插件、账号和文件权限，安装本 Skill 不会创建文件或授予访问权。
+**Start a project**
 
-## 目录与检查
+> Use $software-development-workflow to help me plan an offline notes app. Interview me about the requirements. Keep the discussion in chat until I approve the scope.
 
-[主流程](software-development-workflow/SKILL.md) 按任务加载 [专项流程](software-development-workflow/references/)。[项目模板](software-development-workflow/assets/templates/) 在实际有内容时按需采用。六个核心文件覆盖工作约束、需求、文档索引、项目资料、进度和变更记录。现有项目保留原有布局。
+**Plan a refactor**
 
-[仓库检查器](software-development-workflow/scripts/check_repo.py) 使用 Python 3.9+ 标准库和 Git，在本地检查跟踪文件中的常见敏感内容、生成物、失效相对链接和重复需求定义。它不验证 Figma 权限，不覆盖所有敏感信息。适用范围和退出码见 [实施与验证](software-development-workflow/references/delivery.md)。
+> Use $software-development-workflow to review the search module without changing files. Propose a refactor that preserves the public API and existing data.
 
-在本仓库根目录运行以下命令，检查当前工作区、完整索引并执行隔离测试。检查其他项目时将前两行的点号换成目标项目根目录。
+**Design a feature**
+
+> Use $software-development-workflow to design the approved feature in Figma. Confirm the target file before editing it and wait for design approval before coding.
+
+**Resume work**
+
+> Use $software-development-workflow to check project notes, prior approvals, and Git status. Continue from the last verified step.
+
+## How approvals work
+
+For a full project, Codex asks you to approve the requirements, the design version for any UI changes, and the implementation plan. When the scope changes, it revisits only the affected decisions. Figma work requires a connected plugin and permission to access the target file.
+
+The [main workflow](software-development-workflow/SKILL.md) loads [stage guides](software-development-workflow/references/) as needed. Existing projects keep their layout. The [templates](software-development-workflow/assets/templates/) cover project rules, requirements, a document index, development commands, progress, change history, plans, and verification reports.
+
+## Check a repository
+
+The optional [repository checker](software-development-workflow/scripts/check_repo.py) requires Git and Python 3.9 or later. It checks tracked files for common signs of exposed credentials, generated files, broken relative Markdown links, and duplicate requirement IDs. It can miss sensitive data and does not verify Figma permissions. See the [verification guide](software-development-workflow/references/delivery.md) for its scope and exit codes.
+
+Run these commands from the root of this repository. The first checks the working tree, the second checks the full Git index, and the third runs the isolated tests. To inspect another repository, replace the dot in the first two commands with its root path.
 
 ```sh
 python software-development-workflow/scripts/check_repo.py .
