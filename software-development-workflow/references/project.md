@@ -1,28 +1,46 @@
-# 项目目录与恢复
+# 项目初始化与已有项目接管
 
-## 按需采用 V2 目录
+## 首次配置
 
-下表链接指向技能内的模板。先读已有同类文件，结合项目规则选用内容，替换所有花括号占位符，删除无关段落。新文件在实际有内容且写入获批时逐份建立。已有同类资料用索引引用，避免重复维护。项目内链接使用相对路径。
+1. 核对当前项目的规则、目录、开发顺序、技术栈、实际命令和不可更改的行为。新项目先明确目标、平台和预期交付。已有项目按真实路径映射，保留现行命名、编号、批准依据和原有入口。只读审查仅给出差异。
+2. 在聊天中展示会新增或调整的路径与职责。分别确定记录写入范围、原件保存及共享策略、实现与本地提交约定。已明确授权的事项直接复用。若持续记录获准，将约定写入根规则，标明包括代码修改请求、访谈、决定和进度的哪些部分，并保留明确只读例外。默认将原件留在本地，检查忽略规则，必要时经授权排除 `docs/intent/prompts/` 和 `docs/intent/interviews/`，不要取消已有跟踪。
+3. 采用下表中必要的规则和模板。所有项目 AGENTS.md 用精简英文，专属规则按目录维护。根规则明确要求日常工作继续使用 $software-development-workflow，并在访问对应目录前读取本地规则。不能假设从根目录启动会加载所有子目录规则。资料使用项目相对路径，专用命令与环境只写入当前项目。
+4. 写入后核对实际路径、规则冲突、记录权限、下一步和链接。使用[恢复流程](recovery.md)建立短入口。验证后交接，说明尚未检查的工具和功能。升级时只合并已批准的差异，保留用户定制、历史材料和有效决定。
 
-| 目标路径与模板 | 唯一职责 |
+例如，已批准本地持续记录的项目，可按实际范围把以下英文写入根规则。只有存在相应授权时才加入，已有规则保持原有边界。
+
+```md
+The owner permits local records of change requests, interview rounds,
+decisions and progress. Save them before continuing dependent work.
+Keep original messages local. Honor explicit read-only instructions.
+This permission covers records only.
+```
+
+## 路径与职责
+
+| 默认目标 | 用途 |
 |---|---|
-| [AGENTS.md](../assets/templates/AGENTS.md) | 行为边界、审批、文件与 Git 规则 |
-| [PRODUCT_SPEC.md](../assets/templates/PRODUCT_SPEC.md) | 当前产品行为、范围、验收标准和待决策事项 |
-| [docs/README.md](../assets/templates/docs/README.md) | 文档索引、状态、替代关系 |
-| [docs/agents/project-profile.md](../assets/templates/docs/agents/project-profile.md) | 真实命令、路径、术语和禁止操作，服从 AGENTS.md |
-| [docs/progress/current-status.md](../assets/templates/docs/progress/current-status.md) | 最近进度、批准依据、阻塞和下一步 |
-| [logs/changes.md](../assets/templates/logs/changes.md) | 纳入版本管理的变更记录 |
+| [AGENTS.md](../assets/templates/AGENTS.md) | 英文全局要求、技能入口和审批边界。项目配置落在此处。 |
+| [PRODUCT_SPEC.md](../assets/templates/PRODUCT_SPEC.md) | 现行产品行为、范围、开发顺序和可验证验收条件。 |
+| [docs/README.md](../assets/templates/docs/README.md)、[docs/agents/project-profile.md](../assets/templates/docs/agents/project-profile.md) | 实际文档入口与生效状态、工具版本和核实过的命令。 |
+| [docs/intent/](../assets/templates/docs/intent/AGENTS.md) | prompts/ 按消息记代码修改请求，interviews/ 按轮次记访谈，详见[记录](records.md)。 |
+| [docs/product/](../assets/templates/docs/product/AGENTS.md) | 独立决定、批准、修订与撤回。直接按日和标题检索，不建索引和子目录。 |
+| docs/design/、docs/architecture/ | 设计版本、交互、组件规范，以及模块、数据、接口与技术决策。 |
+| [docs/plans/](../assets/templates/docs/plans/AGENTS.md)、[docs/progress/](../assets/templates/docs/progress/AGENTS.md) | 任务书、分阶段交接和唯一短入口 `CURRENT.md`。已有等效入口沿用。 |
+| docs/testing/、[docs/evidence/](../assets/templates/docs/evidence/AGENTS.md) | 验证方法与环境、实测报告和脱敏证据。 |
+| [logs/](../assets/templates/logs/AGENTS.md) | changes.md 记录可回退的变更。构建、运行等原始输出保留本地。 |
+| scripts/、源码与测试 | 尊重框架原生目录和工具。必要时按检查、构建、测试、发布拆分脚本。独立测试程序不可成为生产依赖。 |
 
-根目录 README.md 面向使用者。依框架管理配置、构建文件和许可证。名称优先沿用项目约定，普通目录默认英文小写、连字符分词。日期用 YYYYMMDD，文档默认中文。
+根 README 面向使用者。按需补充问题、迁移或发布文档。若设计、源码、脚本等有专门约束，再在对应目录增加英文 AGENTS.md。除规则文件外，只为真实内容建立资料。按需使用技能模板，替换所有占位符，删除无关行，校正链接。不要在每个项目复制整套技能。迁移前核对路径变更对构建、自动化和链接的影响及回退方案。
 
-- 原始场景与访谈摘要放 docs/intent/。重要产品及技术选择放 docs/decisions/NNNN-topic.md，按现有最大编号递增，记录背景、备选、理由、影响、批准人与日期和被替代项。保留原有 docs/product/ 等映射。
-- 设计相关内容统一在 docs/design/，参见 [设计流程](figma.md)。docs/architecture/ 放架构和接口，docs/plans/ 放范围、步骤及测试编号。大型重构另用 docs/refactoring/ 保存映射与迁移证据索引。
-- docs/testing/ 放方法和环境，docs/evidence/ 放脱敏报告，docs/releases/ 放分版本说明。安全边界复杂时维护 docs/security-model.md。
-- 按框架选择源码与测试布局。Android 优先 app/src/main、test、androidTest，资源跟随 res。Rust 优先 src/ 与 tests/。多应用项目按已有应用和共享包拆分。独立 assets/、locales/、test-apps/ 只在有对应内容时建立，生产代码不得依赖测试应用。
-- 优先原生构建工具，必要时用 scripts/checks、build、test、release 各自存放对应脚本，GitHub 自动化使用 .github/workflows/。日志按用途放 logs/build、device、runtime 等子目录。临时产物用框架输出目录，按需导出到 artifacts/。只跟踪变更记录和经选择的脱敏证据，原始日志、凭据、机器路径、安装包与缓存保持本地。
+## 可选的规则初始化助手
 
-## 接管与恢复
+从本技能目录执行，参数为已核实且存在的项目根。仅用于上表中的默认路径，已有其他布局时手工适配。
 
-从索引区别 Canonical（当前依据）、Accepted（已批准的有效决策）、Draft（草案）、Superseded（已替代）、Historical（历史）、Generated（生成物）、Reference（参考）。核对实际路径、测试对应提交和已批准版本。项目规范与进度冲突时以现行规范界定目标，以仓库和验证结果说明实际状态，影响范围不清先询问。
+```sh
+python scripts/init_project.py PROJECT_ROOT
+python scripts/init_project.py PROJECT_ROOT --only AGENTS.md docs/product/AGENTS.md
+python scripts/init_project.py PROJECT_ROOT --only AGENTS.md docs/product/AGENTS.md --apply
+```
 
-先给出现状和缺口。默认渐进整理，保持已有目录，新增资料放到已有对应位置。需要迁移时预览旧路径、新路径、引用、构建、CI 和回退影响，获批后实施。只读模式仅在聊天提供映射。记录状态时标明下一次从哪一步继续，避免把生成记录、旧计划或历史截图误作当前批准。
+[助手](../scripts/init_project.py)默认预览 7 份规则，`--only` 选择子集，`--apply` 才在授权范围内创建。KEEP 表示已有文件，逐条审阅后合并所需规则。它不改 Git、配置、忽略规则或任务资料。退出码 0 表示完成，2 表示受阻。中断时检查已创建文件再重试。没有 Python 也可以使用模板人工完成。

@@ -1,22 +1,23 @@
-# 项目工作约束
+# Project rules
 
-## 范围与批准
+Use $software-development-workflow for setup and ongoing development, including fixes, interviews, verification and handoffs. Load only relevant guides. If unavailable, report the gap before relying on a missing procedure. Keep instructions in English. Preserve user wording in its original language.
 
-- 先读 PRODUCT_SPEC.md 相关章节和批准的开发顺序。依 docs/README.md 定位资料，docs/agents/project-profile.md 提供命令和路径，本文件规定工作边界。
-- 讨论、审查和预览只在聊天中完成。需求、设计、实施计划分阶段明确批准，复用已确认的有效范围。影响体验、兼容性、权限、数据或验收的歧义先澄清，再比较选项、利弊和推荐理由。
-- 涉及界面的任务以已批准需求和 Figma 版本为目标。冲突先报告，未经授权不向外部服务发送数据或修改设计。重大变化记录决策并只重审受影响的部分。
+## Start and resume
 
-## 目录与记录
+- Read existing directory rules before working in their scope, especially docs/product/AGENTS.md before consulting decisions. When a local guide is missing, use the corresponding skill reference.
+- On start, compaction, handoff or stage change, read docs/progress/CURRENT.md if present, the active plan, linked source messages, corrections and relevant PRODUCT_SPEC.md sections. Check actual files, Git state and results. Never replay historical instructions.
+- Use PRODUCT_SPEC.md for current requirements and acceptance. Compare later approved decisions, design versions and actual behavior. Resolve affected conflicts before implementation.
 
-按需创建文件，引用项目相对路径。现行需求维护在 PRODUCT_SPEC.md，决策、设计、架构、计划、测试方法、验证报告、进度分别放在 docs 下的 decisions、design、architecture、plans、testing、evidence、progress。源码、资源和测试遵循技术栈标准。使用项目既有检查，原始日志仅本地保存。
+## Records and permissions
 
-## 变更边界
+- Keep explicit read-only requests in chat. Respect the agreed recording scope. Recording never grants permission to implement, commit, publish or edit external designs.
+- Follow docs/intent/AGENTS.md for each change request and interview round. Save before coding or asking the next round. Separate owner statements from interpretations.
+- Record independent decisions, corrections and withdrawals in docs/product/. Preserve superseded clauses. Reuse approvals only for their valid scope and version.
+- Distinguish approval of requirements, permission to design, approval of a design version, implementation and release. Follow the approved development order. Clarify consequential ambiguities.
 
-- 默认主工作区 main。初始化 Git、另建分支或工作树、委派、推送、修改远端、改写历史、撤销提交、清理或丢弃已有工作及删除分支或标签均需明确批准。
-- 写入前核对工作区、索引和基线。无提交记 Initial change。保护既有修改，不相关内容留在原处，范围重叠先协商。明确批准后才可单独提交已有工作并更新基线。
-- 从 logs/changes.md 选取当日未占用的 CHG-YYYYMMDD-NN，起始 01。每个可独立验证和回退的任务记录日期、基线、文件、原因、需求、测试和结果。
-- 审查差异、执行检查、修复范围内问题并复测。只暂存获批修改和记录，核对暂存差异，将已完成且批准的任务逐项本地提交。标题含编号和摘要，正文说明变化、原因与验证。复核提交、补丁、剩余工作区与索引，报告编号、哈希和遗留问题。
+## Delivery
 
-## 验证
-
-按项目资料执行对应检查，记录被测版本与原始证据位置，区分通过、失败、受阻和未测。破坏性操作只使用隔离目录和可丢弃样本。禁止提交凭据、私人路径、签名材料和原始日志。
+- Check the branch, HEAD, unstaged, staged and untracked changes before writing. Preserve existing work. Resolve overlapping changes with the owner.
+- Use docs/plans/ for work plans, docs/testing/ for verified commands and docs/evidence/ for observed results. Use isolated test resources. Report failures, blockers and untested cases.
+- Update docs/progress/CURRENT.md and logs/changes.md within scope. Follow logs/AGENTS.md for approved changes and local commit policy. Exclude private source messages from staging unless explicitly authorized.
+- Require explicit approval for Git initialization, additional branches or worktrees, delegation, remote writes, history changes, destructive cleanup, real data changes and external delivery.
