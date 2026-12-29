@@ -16,6 +16,12 @@ Keep original messages local. Honor explicit read-only instructions.
 This permission covers records only.
 ```
 
+## 本地 Git 初始化
+
+获准配置或开发项目时，先在已核实的项目根检查 Git 状态。已有仓库或工作树（包括上级目录的仓库）直接沿用。仅在确认项目不属于任何仓库时自动执行 `git init`，无需另行授权。沿用 Git 默认初始分支名，初始化后复核仓库根和状态。只读、讨论、预览或仅获准记录时不初始化。权限错误等检查失败不能视为仓库不存在。
+
+新建额外分支或工作树（worktree）须事先取得明确授权。初始化不包含暂存、提交或推送权限。
+
 ## 路径与职责
 
 | 默认目标 | 用途 |

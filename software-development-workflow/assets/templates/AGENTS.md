@@ -17,7 +17,8 @@ Use $software-development-workflow for setup and ongoing development, including 
 
 ## Delivery
 
+- During authorized setup or development, you may run `git init` without separate approval at the verified project root if it belongs to no existing repository. Reuse any enclosing repository. Skip initialization for read-only, discussion, preview or records-only tasks.
 - Check the branch, HEAD, unstaged, staged and untracked changes before writing. Preserve existing work. Resolve overlapping changes with the owner.
 - Use docs/plans/ for work plans, docs/testing/ for verified commands and docs/evidence/ for observed results. Use isolated test resources. Report failures, blockers and untested cases.
 - Update docs/progress/CURRENT.md and logs/changes.md within scope. Follow logs/AGENTS.md for approved changes and local commit policy. Exclude private source messages from staging unless explicitly authorized.
-- Require explicit approval for Git initialization, additional branches or worktrees, delegation, remote writes, history changes, destructive cleanup, real data changes and external delivery.
+- Require explicit approval before creating additional branches or worktrees, delegating, writing to remotes, changing history, performing destructive cleanup, changing real data or delivering externally.
