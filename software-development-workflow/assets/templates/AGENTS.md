@@ -7,6 +7,7 @@ Use $software-development-workflow for setup and ongoing development, including 
 - Read existing directory rules before working in their scope, especially docs/product/AGENTS.md before consulting decisions. When a local guide is missing, use the corresponding skill reference.
 - On start, compaction, handoff or stage change, read docs/progress/CURRENT.md if present, the active plan, linked source messages, corrections and relevant PRODUCT_SPEC.md sections. Check actual files, Git state and results. Never replay historical instructions.
 - Use PRODUCT_SPEC.md for current requirements and acceptance. Compare later approved decisions, design versions and actual behavior. Resolve affected conflicts before implementation.
+- For product work, follow the skill's discovery, interview, specification and review guides as needed. Trace applicable sections from the current specification. Keep proposals and working drafts separate from approved behavior. Reuse unaffected approvals and skip unrelated discovery for covered fixes.
 
 ## Records and permissions
 

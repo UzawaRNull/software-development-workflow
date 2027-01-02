@@ -28,6 +28,7 @@ This permission covers records only.
 |---|---|
 | [AGENTS.md](../assets/templates/AGENTS.md) | 英文全局要求、技能入口和审批边界。项目配置落在此处。 |
 | [PRODUCT_SPEC.md](../assets/templates/PRODUCT_SPEC.md) | 现行产品行为、范围、开发顺序和可验证验收条件。 |
+| docs/requirements/（按需） | 按[产品文档](product-spec.md)存放独立草案、场景、模块及验收分卷、覆盖核对和评审资料。以现行规格为正式入口，标出有效版本。 |
 | [docs/README.md](../assets/templates/docs/README.md)、[docs/agents/project-profile.md](../assets/templates/docs/agents/project-profile.md) | 实际文档入口与生效状态、工具版本和核实过的命令。 |
 | [docs/intent/](../assets/templates/docs/intent/AGENTS.md) | prompts/ 按消息记代码修改请求，interviews/ 按轮次记访谈，详见[记录](records.md)。 |
 | [docs/product/](../assets/templates/docs/product/AGENTS.md) | 独立决定、批准、修订与撤回。直接按日和标题检索，不建索引和子目录。 |
@@ -38,6 +39,8 @@ This permission covers records only.
 | scripts/、源码与测试 | 尊重框架原生目录和工具。必要时按检查、构建、测试、发布拆分脚本。独立测试程序不可成为生产依赖。 |
 
 根 README 面向使用者。按需补充问题、迁移或发布文档。若设计、源码、脚本等有专门约束，再在对应目录增加英文 AGENTS.md。除规则文件外，只为真实内容建立资料。按需使用技能模板，替换所有占位符，删除无关行，校正链接。不要在每个项目复制整套技能。迁移前核对路径变更对构建、自动化和链接的影响及回退方案。
+
+当用户只在探索产品时，先按[产品探索](product-discovery.md)在聊天中推进。进入项目配置后再按授权选择记录和文档位置。接管已有项目时核对原有 PRD、当前草案和生效条款，仅在确有需要且获准时调整目录或编号。
 
 ## 可选的规则初始化助手
 

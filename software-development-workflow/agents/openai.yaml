@@ -1,7 +1,7 @@
 interface:
   display_name: "Software Development Workflow"
-  short_description: "初始化项目并持续管理需求访谈、决策追溯、日常开发、重构与验收"
-  default_prompt: "使用 $software-development-workflow 核对项目规则、有效决策和进度，记录本次需求并按批准范围推进。"
+  short_description: "深挖软件需求、共建与评审产品文档，管理项目初始化、决策追溯、开发、重构与验收"
+  default_prompt: "使用 $software-development-workflow 核对项目规则、有效决策和进度，按需引导需求访谈、共建产品文档，并按授权记录和推进。"
 
 policy:
   allow_implicit_invocation: true
